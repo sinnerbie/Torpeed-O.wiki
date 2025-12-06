@@ -1,0 +1,65 @@
+`int trigPinR = 10;`  
+`int echoPinR = 11;`  
+`float durationL, distanceL;`  
+  
+`int trigPinL = 9;`  
+`int echoPinL = 8;`  
+`float durationR, distanceR;`  
+
+`int dialPin = A0;`
+`int oldDial;`
+
+`int butPin = 7;`  
+`int oldBut;`  
+
+`void setup() {`  
+  ` pinMode(trigPinL, OUTPUT);`  
+  ` pinMode(echoPinL, INPUT);`  
+  ` pinMode(trigPinR, OUTPUT);`  
+  ` pinMode(echoPinR, INPUT);`  
+  ` pinMode(dialPin, INPUT);`  
+  ` pinMode(butPin, INPUT_PULLUP);`  
+  ` Serial.begin(9600);`  
+  ` Serial.flush();`  
+`}`  
+
+`void loop() {`  
+  ` digitalWrite(trigPinL, LOW);`  
+  ` delayMicroseconds(2);`  
+  ` digitalWrite(trigPinL, HIGH);`  
+  ` delayMicroseconds(10);`  
+  ` digitalWrite(trigPinL, LOW);`  
+  ` durationL = pulseIn(echoPinL, HIGH);`  
+  ` distanceL = (durationL*.0343)/2;`  
+  ` Serial.print("DistanceL = ");`  
+  ` Serial.println(distanceL);`  
+  
+  `delay(100);`
+  
+  ` digitalWrite(trigPinR, LOW);`  
+  ` delayMicroseconds(2);`  
+  ` digitalWrite(trigPinR, HIGH);`  
+  ` delayMicroseconds(10);`  
+  ` digitalWrite(trigPinR, LOW);`  
+  ` durationR = pulseIn(echoPinR, HIGH);`  
+  ` distanceR = (durationR*.0343)/2;`  
+  ` Serial.print("DistanceR = ");`  
+  ` Serial.println(distanceR);`  
+  
+  ` delay(100);`  
+  
+  ` if (analogRead(dialPin) != oldDial) {`  
+    ` Serial.print("dialValue = ");`  
+    ` Serial.println(analogRead(dialPin));`  
+    ` oldDial = analogRead(dialPin);`  
+  ` }`  
+  
+  ` delay(100);`  
+  
+  ` if (digitalRead(butPin) != 1) {`  
+    ` Serial.print("butnValue = ");`  
+    ` Serial.println("true");`  
+  ` }`  
+  
+  ` delay(100);`  
+`}`
